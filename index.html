@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>React — نسخة Production جاهزة</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --accent:#3b82f6;
+      --muted:#6b7280;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body,#root { height:100%; margin:0; background:var(--bg); }
+    .wrap { min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
+    .card { width:100%; max-width:900px; background:var(--card); border-radius:12px; box-shadow:0 6px 20px rgba(20,20,40,0.06); padding:28px; }
+    header { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+    .logo { width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; }
+    h1 { margin:0; font-size:20px; }
+    p.lead { margin:8px 0 18px 0; color:var(--muted); }
+    button { padding:10px 14px; border-radius:8px; border:0; cursor:pointer; background:var(--accent); color:white; font-weight:600; }
+    .muted { color:var(--muted); font-size:14px; }
+    pre { background:#0f172a; color:#e6eef8; padding:12px; border-radius:8px; overflow:auto; max-height:240px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React/ReactDOM production UMD -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- كود التطبيق -->
+  <script>
+    const { useState, useEffect } = React;
+
+    function App(){
+      const [count, setCount] = React.useState(0);
+      const [time, setTime] = React.useState(new Date().toLocaleString());
+
+      React.useEffect(() => {
+        const id = setInterval(() => setTime(new Date().toLocaleString()), 1000);
+        return () => clearInterval(id);
+      }, []);
+
+      return React.createElement(
+        'div',
+        { className: 'wrap' },
+        React.createElement(
+          'div',
+          { className: 'card', role: 'main', 'aria-labelledby': 'title' },
+          React.createElement(
+            'header',
+            null,
+            React.createElement('div', { className: 'logo' }, 'R'),
+            React.createElement(
+              'div',
+              null,
+              React.createElement('h1', { id: 'title' }, 'React جاهز للتشغيل - Production'),
+              React.createElement('div', { className: 'muted' }, 'صفحة جاهزة لأي استضافة')
+            )
+          ),
+          React.createElement('p', { className: 'lead' }, 'هذا مثال صغير يوضح React يعمل مباشرة في المتصفح عبر CDN (نسخة Production).'),
+          React.createElement(
+            'div',
+            { style: { display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', flexWrap:'wrap'} },
+            React.createElement(
+              'div',
+              { style:{ minWidth:'220px'} },
+              React.createElement('div', { style:{ fontSize:'18px', marginBottom:'8px'} }, 'عداد بسيط'),
+              React.createElement(
+                'div',
+                { style:{ display:'flex', gap:'8px', alignItems:'center'} },
+                React.createElement('button', { onClick:() => setCount(c => c-1), 'aria-label':'نقص' }, '—'),
+                React.createElement('div', { style:{ minWidth:'48px', textAlign:'center', fontWeight:'700'} }, count),
+                React.createElement('button', { onClick:() => setCount(c => c+1), 'aria-label':'زيادة' }, '+')
+              ),
+              React.createElement('div', { style:{ marginTop:'10px'}, className:'muted'}, 'ملاحظة: حالة محفوظة مؤقتاً في الذاكرة فقط')
+            ),
+            React.createElement(
+              'div',
+              { style:{ flex:1, textAlign:'right'} },
+              React.createElement('div', { style:{ fontSize:'18px', marginBottom:'8px'} }, 'الوقت الآن'),
+              React.createElement('div', { style:{ fontWeight:'700'} }, time),
+              React.createElement('div', { style:{ marginTop:'8px'}, className:'muted'}, 'تحديث كل ثانية')
+            )
+          )
+        )
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement(App));
+  </script>
+</body>
+</html>
